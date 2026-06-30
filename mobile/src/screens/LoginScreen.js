@@ -19,8 +19,10 @@ export default function LoginScreen() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const [showServer, setShowServer] = useState(false);
   const [server, setServer] = useState(getBaseUrl());
+  // Numa build neutra (sem servidor por omissão) abre logo a secção "Servidor".
+  const [showServer, setShowServer] = useState(!getBaseUrl());
+  const needsServer = !server.trim();
 
   async function submit() {
     setError('');
@@ -57,6 +59,11 @@ export default function LoginScreen() {
           <Text style={s.lead}>Entre com a sua conta para aceder à sua área.</Text>
 
           {error ? <Text style={s.error}>{error}</Text> : null}
+          {needsServer ? (
+            <Text style={s.serverNeeded}>
+              Primeira utilização: defina o endereço do servidor em "Servidor", abaixo.
+            </Text>
+          ) : null}
 
           <Field
             label="Email"
@@ -75,7 +82,7 @@ export default function LoginScreen() {
             secureTextEntry
             autoCapitalize="none"
           />
-          <Button title={busy ? 'A entrar…' : 'Entrar'} onPress={submit} disabled={busy || !email || !password} />
+          <Button title={busy ? 'A entrar…' : 'Entrar'} onPress={submit} disabled={busy || !email || !password || needsServer} />
 
           <Text style={s.demoHint}>Contas de demonstração — toque para preencher:</Text>
           {DEMO.map((d) => (
@@ -124,6 +131,7 @@ const s = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800', color: colors.ink },
   lead: { color: colors.inkSoft, marginTop: 4, marginBottom: 18 },
   error: { backgroundColor: '#FBE9E7', color: colors.neg, padding: 10, borderRadius: radius.sm, marginBottom: 14, fontWeight: '600' },
+  serverNeeded: { backgroundColor: colors.warnBg, color: colors.accentInk, padding: 10, borderRadius: radius.sm, marginBottom: 14, fontSize: 13, fontWeight: '600' },
   demoHint: { color: colors.inkFaint, fontSize: 12, marginTop: 20, marginBottom: 8 },
   demoKey: {
     flexDirection: 'row', alignItems: 'center', gap: 8,

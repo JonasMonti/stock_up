@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "scheme": "stockup",
     "extra": {
-      "apiUrl": "http://localhost:4000"
+      "apiUrl": ""
     },
     "ios": {
       "supportsTablet": true

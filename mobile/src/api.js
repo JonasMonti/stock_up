@@ -38,6 +38,12 @@ export async function setToken(t) {
 }
 
 async function request(method, path, body) {
+  if (!baseUrl) {
+    const err = new Error('Defina primeiro o endereço do servidor (toque em "Servidor").');
+    err.noServer = true;
+    throw err;
+  }
+
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
 

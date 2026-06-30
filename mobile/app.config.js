@@ -6,6 +6,6 @@ module.exports = ({ config }) => ({
   ...config,
   extra: {
     ...config.extra,
-    apiUrl: process.env.STOCKUP_API_URL || config.extra?.apiUrl || 'http://localhost:4000',
+    apiUrl: process.env.STOCKUP_API_URL || config.extra?.apiUrl || '',
   },
 });

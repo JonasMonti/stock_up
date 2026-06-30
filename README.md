@@ -71,6 +71,6 @@ Página de download: **https://jonasmonti.github.io/stock_up/**
 
 APK direto (última versão): **https://github.com/JonasMonti/stock_up/releases/latest/download/StockUp.apk**
 
-> Por predefinição a app liga ao servidor configurado no build. O endereço pode ser
-> alterado dentro da app (ecrã de login → "Servidor"). Ver `DEPLOY.md` para pôr o
-> servidor acessível na internet (Tailscale Funnel) e recompilar/apontar a app.
+> No primeiro arranque a app pede o endereço do servidor (ecrã de login → "Servidor")
+> e guarda-o; pode ser mudado a qualquer momento. Ver `DEPLOY.md` para pôr o servidor
+> acessível na internet (Tailscale Funnel).
