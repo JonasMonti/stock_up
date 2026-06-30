@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StockUp — Descarregar app</title>
+<style>
+  :root {
+    --paper:#F7F6F2; --surface:#FFFFFF; --ink:#1A1C20; --ink-soft:#54585F; --ink-faint:#8A8E96;
+    --brand:#18342E; --brand-2:#20473E; --accent:#E8743B; --line:#E3E0D8; --pos:#2F7D5B;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .hero {
+    background:linear-gradient(160deg,var(--brand),var(--brand-2));
+    color:#E8EDE9; padding:56px 22px 64px; text-align:center;
+  }
+  .mark {
+    width:64px; height:64px; border-radius:18px; background:var(--accent);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+    font-weight:800; font-size:34px; color:#fff;
+  }
+  .hero h1 { font-size:34px; letter-spacing:-.02em; }
+  .hero .sub { color:rgba(255,255,255,.65); margin-top:6px; letter-spacing:.5px; font-size:14px; }
+  .hero p.lead { max-width:520px; margin:18px auto 0; color:rgba(255,255,255,.8); font-size:16px; }
+  .wrap { max-width:680px; margin:-32px auto 0; padding:0 18px 56px; }
+  .card {
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:26px; box-shadow:0 12px 40px -16px rgba(26,28,32,.28); margin-bottom:18px;
+  }
+  .dl {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--brand); color:#fff; text-decoration:none; font-weight:800; font-size:18px;
+    padding:18px 24px; border-radius:12px; width:100%; transition:transform .08s ease, background .2s;
+  }
+  .dl:hover { background:var(--brand-2); }
+  .dl:active { transform:scale(.99); }
+  .dl small { display:block; font-weight:500; font-size:12.5px; color:rgba(255,255,255,.7); margin-top:2px; }
+  .platform { text-align:center; color:var(--ink-faint); font-size:13px; margin-top:12px; }
+  h2 { font-size:18px; margin-bottom:14px; letter-spacing:-.01em; }
+  ol { margin-left:18px; display:grid; gap:9px; }
+  ol li { padding-left:4px; }
+  .accounts { display:grid; gap:10px; }
+  .acct {
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--paper);
+  }
+  .acct .role { font-weight:700; }
+  .acct .role span { font-weight:400; color:var(--ink-faint); }
+  .acct code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:13px; color:var(--ink-soft); }
+  .note { background:#FBEFE3; border:1px solid #F0D9C4; border-radius:10px; padding:14px 16px; font-size:14px; color:#7a4a25; }
+  .note strong { color:var(--accent); }
+  footer { text-align:center; color:var(--ink-faint); font-size:13px; padding:8px 18px 40px; }
+  footer a { color:var(--ink-soft); }
+  .badge { display:inline-block; background:rgba(255,255,255,.12); border-radius:999px; padding:4px 12px; font-size:12.5px; margin-top:14px; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="mark">S</div>
+    <h1>StockUp</h1>
+    <div class="sub">SECURNET</div>
+    <p class="lead">Gestão de stock, vendas e relatórios. A mesma base de dados, no PC e no telemóvel.</p>
+    <div class="badge">App Android · v1.0.0</div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <a class="dl" href="https://github.com/JonasMonti/stock_up/releases/latest/download/StockUp.apk">
+        <span>⬇ Descarregar StockUp.apk
+          <small>Android · instalação direta (sem Play Store)</small>
+        </span>
+      </a>
+      <p class="platform">No iPhone? A app de iOS requer conta Apple Developer — em breve.</p>
+    </div>
+
+    <div class="card">
+      <h2>Como instalar</h2>
+      <ol>
+        <li>Toca em <strong>Descarregar StockUp.apk</strong> acima (a partir do telemóvel).</li>
+        <li>Abre o ficheiro transferido. O Android pede para <strong>permitir instalar de fontes desconhecidas</strong> — ativa.</li>
+        <li>Se o Play Protect avisar, escolhe <strong>Instalar mesmo assim</strong>.</li>
+        <li>Abre a app <strong>StockUp</strong> e inicia sessão.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Contas de demonstração</h2>
+      <div class="accounts">
+        <div class="acct">
+          <div class="role">Representante <span>· acesso total</span></div>
+          <code>rep@stockup.pt · rep123</code>
+        </div>
+        <div class="acct">
+          <div class="role">Colaborador <span>· só vendas</span></div>
+          <code>colab@stockup.pt · colab123</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="card note">
+      <strong>Servidor.</strong> A app liga-se a um servidor StockUp. O endereço pode ser
+      alterado dentro da app, no ecrã de início de sessão → <strong>"Servidor"</strong>.
+      Por predefinição aponta para o servidor configurado no build.
+    </div>
+  </main>
+
+  <footer>
+    Código aberto em <a href="https://github.com/JonasMonti/stock_up">github.com/JonasMonti/stock_up</a>
+  </footer>
+</body>
+</html>

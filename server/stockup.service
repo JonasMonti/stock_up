@@ -1,0 +1,25 @@
+; Serviço systemd para o servidor StockUp arrancar sozinho e reiniciar se falhar.
+; Ajuste User, WorkingDirectory e o caminho do node (use `which node`) ao seu sistema.
+; Instalação:
+;   sudo cp stockup.service /etc/systemd/system/stockup.service
+;   sudo systemctl daemon-reload
+;   sudo systemctl enable --now stockup
+;   systemctl status stockup        # ver estado
+;   journalctl -u stockup -f        # ver logs
+
+[Unit]
+Description=StockUp API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/stockup/server
+ExecStart=/usr/bin/node --no-warnings --env-file-if-exists=.env src/index.js
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

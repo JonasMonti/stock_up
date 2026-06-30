@@ -64,4 +64,13 @@ e use "Adicionar ao ecrã principal". A app abre em ecrã inteiro e partilha a m
 - `STOCKUP_SECRET` — segredo JWT (defina em produção).
 - `STOCKUP_DB` — caminho do ficheiro SQLite (predefinição: `server/stockup.db`).
 - `PORT` — porta da API (predefinição: 4000).
-# stock_up
+
+## Descarregar a app Android
+
+Página de download: **https://jonasmonti.github.io/stock_up/**
+
+APK direto (última versão): **https://github.com/JonasMonti/stock_up/releases/latest/download/StockUp.apk**
+
+> Por predefinição a app liga ao servidor configurado no build. O endereço pode ser
+> alterado dentro da app (ecrã de login → "Servidor"). Ver `DEPLOY.md` para pôr o
+> servidor acessível na internet (Tailscale Funnel) e recompilar/apontar a app.

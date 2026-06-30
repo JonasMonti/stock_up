@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "StockUp",
+    "slug": "stockup",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "stockup",
+    "extra": {
+      "apiUrl": "http://localhost:4000"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "pt.securnet.stockup",
+      "adaptiveIcon": {
+        "backgroundColor": "#18342E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}
